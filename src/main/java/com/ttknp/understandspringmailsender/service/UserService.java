@@ -24,7 +24,7 @@ public class UserService {
     private static final Logger log = LoggerFactory.getLogger(UserService.class);
     private final JdbcTemplate jdbcTemplate;
     private final JavaMailSender javaMailSender;
-    private final String FROM_SMTP = "thitikorn-n@rmutp.ac.th";
+    private final String FROM_SMTP = "thitikorn.nupan36@gmail.com";
     private final String FROM_PERSONAL = "THITIKORN SDE. (OWN BOT)";
 
     @Autowired
@@ -34,6 +34,7 @@ public class UserService {
     }
 
     public ResRegister registerAndSendVerifyMail(User user, String siteURL) {
+        long startTime = System.nanoTime();
         ResRegister resRegister = new ResRegister();
         user.setUid(generateUUIDString(4));
         user.setVerifyCode(generateUUIDString(64));
@@ -51,6 +52,10 @@ public class UserService {
         }
         resRegister.setVerify(verify);
         resRegister.setStatus(status);
+        long endTime = System.nanoTime();
+        long duration = (endTime - startTime);
+        long durationInMs = duration / 1000000;
+        log.debug("durationInMs => {}",durationInMs); // durationInMs => (about) 4126 if i use thread it will take (about) 23 because it's no need to wait response of mail
         return resRegister;
     }
 
